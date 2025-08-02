@@ -1,0 +1,17 @@
+jercicio Práctico: Crea una App React Native con Animaciones Avanzadas, Prácticas de Seguridad y Uso del Ecosistema
+
+Este ejercicio integra animaciones, prácticas de seguridad y librerías del ecosistema en una app React Native, demostrando cómo construir aplicaciones avanzadas, seguras y visualmente atractivas.
+
+🎯 Objetivo:
+Aprender a:
+
+Usar React Native Reanimated para crear animaciones avanzadas.
+
+Implementar prácticas de seguridad robustas en tu app.
+
+Aprovechar librerías populares del ecosistema React Native para mejorar la funcionalidad.
+
+instalar:
+npm install react-native-reanimated react-native-gesture-handler
+
+npm install react-native-encrypted-storage

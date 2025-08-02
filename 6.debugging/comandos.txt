@@ -1,0 +1,27 @@
+Capítulo 6 – Ejercicio práctico: Construye y prueba una app React Native con técnicas de testing y depuración
+
+🎯 Objetivo:
+Aprender a escribir, probar y depurar una app React Native mediante:
+
+El uso de React Native Debugger y herramientas integradas.
+
+La escritura de pruebas simples con Jest y React Native Testing Library.
+
+
+
+
+npx create-expo-app MyDebugApp --template blank
+
+cd MyDebugApp
+npm install --save-dev @testing-library/react-native jest react-test-renderer@19.0.0
+
+{
+  "scripts": { "test": "jest --watchAll" },
+  "jest": { "preset": "jest-expo" }
+}
+
+
+npx expo install jest-expo jest
+
+
+

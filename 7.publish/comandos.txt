@@ -1,0 +1,88 @@
+Lista de verificación para publicar apps en las tiendas de aplicaciones
+Esta lista garantiza un proceso fluido de publicación, desde la construcción hasta el marketing y mantenimiento de actualizaciones.
+
+1. Preparar la app para producción
+
+Optimizar el código: Elimina imports no utilizados, registros de depuración (logs) y dependencias que solo se usan en desarrollo.
+
+Minificar el código: Activa la minificación para las compilaciones de producción (por ejemplo, usa ProGuard en Android).
+
+Realizar pruebas exhaustivas: Prueba la app en varios dispositivos y versiones del sistema operativo para asegurar la compatibilidad.
+
+Verificar el rendimiento: Optimiza el rendimiento de la app usando herramientas como Android Studio Profiler e Xcode Instruments.
+
+Asegurar los datos: Cifra los datos sensibles. Usa mecanismos de almacenamiento seguro (por ejemplo, EncryptedStorage en React Native).
+
+Evitar codificar información sensible: No pongas claves API ni información confidencial directamente en el código fuente.
+
+
+2. Generar un APK firmado para Android
+
+Generar un Keystore: Usa el comando keytool para crear un archivo keystore:
+
+keytool -genkey -v -keystore my-release-key.jks -keyalg RSA -keysize 2048 -validity 10000 -alias my-key-alias
+
+
+Configurar build.gradle: Agrega la configuración de firma en el archivo android/app/build.gradle:
+signingConfigs {
+    release {
+        storeFile file('my-release-key.jks')
+        storePassword 'tu-contraseña-del-keystore'
+        keyAlias 'my-key-alias'
+        keyPassword 'tu-contraseña-de-la-clave'
+    }
+}
+
+buildTypes {
+    release {
+        signingConfig signingConfigs.release
+        minifyEnabled true
+        proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+    }
+}
+
+cd android && ./gradlew assembleRelease
+
+
+
+
+Verificar flujo de trabajo
+npx expo-env-info
+
+Inicializar EAS para builds
+npx eas-cli init
+
+
+
+Construir APK o AAB para Android
+npx eas build --platform Android
+
+
+si hay problemas:   npm install eas-cli --save-dev
+
+Hay 2 opciones para desplegar:
+Opción 1: Expo Managed + EAS Build (la forma más sencilla)
+Opción 2: Bare Workflow / React Native CLI (sin EAS)
+
+
+
+Navegación por las directrices y el proceso de envío a las tiendas de aplicaciones
+
+Sigue las directrices de la plataforma: Asegúrate de que la app cumpla con las Políticas del Programa para Desarrolladores de Google Play y las Directrices de la App Store de Apple.
+
+Agrega metadatos precisos: Prepara la descripción de la app, palabras clave, categoría y capturas de pantalla para ambas tiendas.
+
+Crea un ícono de alta calidad: (1024x1024 píxeles para Apple, 512x512 píxeles para Google Play).
+
+Crea una política de privacidad: Hospédala en línea e incluye la URL en los envíos a las tiendas.
+
+Envía a las tiendas:
+
+Google Play: Sube el APK firmado o el App Bundle a la Consola de Google Play.
+
+Apple App Store: Envía la compilación a App Store Connect usando Xcode.
+
+
+
+
+

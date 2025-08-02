@@ -1,0 +1,14 @@
+Capítulo 4 - Ejercicio práctico: Construir una app en React Native con React Navigation
+
+Este ejercicio demuestra los fundamentos de la navegación mientras refuerza la organización y el mantenimiento en proyectos de React Native.
+
+Objetivo:
+Crear una app en React Native usando React Navigation para demostrar:
+
+Navegación en pila (Stack Navigation) para cambiar entre pantallas.
+
+Estructura de navegación optimizada con múltiples pantallas.
+
+Requisitos previos:
+Instala las dependencias necesarias para la navegación:
+npm install @react-navigation/native react-native-screens react-native-safe-area-context react-native-gesture-handler react-native-reanimated react-native-vector-icons @react-navigation/stack

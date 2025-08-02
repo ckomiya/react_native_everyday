@@ -1,0 +1,154 @@
+Ejercicio: Construye una app React Native integrando módulos nativos y APIs nativas
+Este ejercicio demuestra cómo aprovechar las capacidades nativas en aplicaciones React Native, cerrando la brecha entre JavaScript y la funcionalidad específica de la plataforma.
+
+Objetivo:
+Aprender a integrar módulos y APIs nativas en una app React Native mediante:
+
+El uso de una API nativa como Device Info (por ejemplo, nivel de batería).
+
+La creación de un módulo nativo personalizado simple (opcional).
+
+Requisitos previos:
+
+Un proyecto React Native funcional (o crea uno).
+
+Instala la librería react-native-device-info:
+
+npm install react-native-device-info
+
+al igual que el despliegue , tengo 2 caminos, por expo management o Bare Workflow
+
+En Expo Managed, no se linkean módulos con comandos manuales. Se usan config plugins que hacen ese trabajo por ti.
+
+En Bare Workflow, sí debes linkear manualmente si usas módulos nativos, has de manejar tú el código nativo directamente.
+
+
+En expo: (app.json)
+{
+  "expo": {
+    "plugins": ["react-native-device-info"]
+  }
+}
+
+npx expo prebuild
+
+
+
+
+# 🧪 Parte 1: Usar una API nativa con `react-native-device-info` en Expo Managed
+
+## ✅ Paso 1: Instalar librerías
+
+```bash
+npm install react-native-device-info
+npm install expo-dev-client
+npx eas build:configure
+
+
+
+
+
+
+
+
+
+Paso 2: Código de la pantalla DeviceInfoScreen.js
+import React, { useState, useEffect } from 'react';
+import { View, Text, StyleSheet, Button } from 'react-native';
+import DeviceInfo from 'react-native-device-info';
+
+const DeviceInfoScreen = () => {
+  const [batteryLevel, setBatteryLevel] = useState(null);
+
+  const fetchBatteryLevel = async () => {
+    try {
+      const level = await DeviceInfo.getBatteryLevel();
+      setBatteryLevel((level * 100).toFixed(0));
+    } catch (error) {
+      console.error('Error obteniendo batería:', error);
+    }
+  };
+
+  useEffect(() => { fetchBatteryLevel(); }, []);
+
+  return (
+    <View style={styles.container}>
+      <Text style={styles.header}>Device Information</Text>
+      <Text style={styles.info}>
+        Battery Level: {batteryLevel ? `${batteryLevel}%` : 'Fetching...'}
+      </Text>
+      <Button title="Refresh Battery Level" onPress={fetchBatteryLevel} />
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 20,
+    backgroundColor: '#f5f5f5',
+  },
+  header: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    marginBottom: 20,
+  },
+  info: {
+    fontSize: 18,
+    marginBottom: 20,
+    color: '#333',
+  },
+});
+
+export default DeviceInfoScreen;
+
+
+
+Paso 3: Integrar en App.js con React Navigation
+
+import React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createStackNavigator } from '@react-navigation/stack';
+import DeviceInfoScreen from './src/screens/DeviceInfoScreen';
+
+const Stack = createStackNavigator();
+
+export default function App() {
+  return (
+    <NavigationContainer>
+      <Stack.Navigator initialRouteName="DeviceInfo">
+        <Stack.Screen
+          name="DeviceInfo"
+          component={DeviceInfoScreen}
+          options={{ title: 'Device Info' }}
+        />
+      </Stack.Navigator>
+    </NavigationContainer>
+  );
+}
+
+
+
+Paso 4: Crear una Dev Build con módulos nativos
+
+Asegúrate de tener eas.json con "developmentClient": true en el perfil de desarrollo.
+eas build --profile development --platform Android
+instala o escanea el QR del APK generado.
+npm start -- --dev-client
+Obtendrás un dev-client personalizado que incluye react-native-device-info.
+
+Parte 2: Módulo Nativo Personalizado (opcional, avanzado)
+Puedes crear módulos nativos personalizados (Turbo Modules) en Expo Managed. Esto requiere escribir un config plugin que aplique configuraciones nativas durante el build. Expo lo aplicará automáticamente sin eject.
+
+
+Paso	Expo Managed Workflow
+Instalar librería nativa	npm install react-native-device-info expo-dev-client
+Añadir pantalla e integración	Igual que en Bare Workflow
+Config plugins		No necesarios si no realizas ajustes nativos avanzados
+Build con código nativo		Usar eas build --profile development o npx expo run:android
+Correr en dispositivo con recarga	npm start -- --dev-client
+
+
+

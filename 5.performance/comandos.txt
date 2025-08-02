@@ -1,0 +1,42 @@
+el proyecto pedirá librerías:
+npm install @react-navigation/native
+
+
+Capítulo 5 - Ejercicio Práctico: Construcción de una App en React Native con Optimización de Rendimiento
+Este ejercicio demuestra técnicas de optimización de rendimiento, incluyendo eficiencia en el puente (bridging), carga diferida (lazy loading) y división de código (code splitting), ayudando a los estudiantes a construir aplicaciones React Native rápidas y con buena capacidad de respuesta.
+
+Objetivo:
+Aprender a optimizar una app en React Native mediante:
+
+Mitigación de la Sobrecarga del Puente (Bridge Overhead) mediante el manejo de datos optimizado y comunicación eficiente entre JavaScript y el código nativo.
+
+Carga diferida (Lazy Loading) y división de código (Code Splitting) para cargar componentes y pantallas solo cuando se necesiten.
+
+
+Parte 1: Mitigar la Sobrecarga del Puente
+Problema:
+La sobrecarga del puente ocurre cuando hay una comunicación excesiva o ineficiente entre las capas de JavaScript y nativo. Esto puede suceder debido a:
+
+Envío de conjuntos de datos grandes a través del puente.
+
+Actualizaciones excesivas o renderizado innecesario.
+
+Solución:
+Agrupar actualizaciones, optimizar el renderizado y manejar eficientemente conjuntos de datos grandes.
+
+
+
+Parte 2: Carga Perezosa (Lazy Loading) de Componentes
+Problema:
+Cargar todos los componentes y pantallas desde el inicio aumenta el tiempo de carga inicial.
+Solución:
+Usa React.lazy y Suspense de React para los componentes, o importaciones dinámicas para las pantallas.
+
+
+se muestra Home porque Home está primero
+
+
+Lazy loading carga a demanda , no al cargar la app
+Suspense -> mensaje cargando
+
+

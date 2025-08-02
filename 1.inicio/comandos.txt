@@ -1,0 +1,4 @@
+npm uninstall --global expo-cli
+
+npx create-expo-app MyFirstApp --template blank
+

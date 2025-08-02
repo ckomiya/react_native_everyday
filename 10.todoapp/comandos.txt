@@ -1,0 +1,7 @@
+
+npx create-expo-app ToDoApp --template blank
+
+npm install
+
+npx expo start
+

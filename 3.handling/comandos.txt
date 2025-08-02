@@ -1,0 +1,27 @@
+Ejercicio: Construye una App en React Native con Gestión de Estado y Manejo de Datos
+Este ejercicio presenta conceptos clave de gestión de estado, ayudando a los estudiantes a entender cuándo y cómo usar estado local y global en React Native.
+
+🎯 Objetivo
+Crear una app en React Native que use la gestión de estado con useState, y opcionalmente introducir Redux para el manejo de estado global.
+
+La app debe:
+
+Mostrar un contador.
+
+Incluir botones para incrementar y reiniciar el contador.
+
+(Opcional) Usar Redux para gestionar el estado del contador globalmente.
+
+
+
+
+
+useState: Manejo de estado local en componentes simples.
+
+Redux + @reduxjs/toolkit: Simplifica la gestión de estado global.
+
+Provider: Provee acceso al store en toda la app.
+
+useSelector: Permite leer el estado desde cualquier componente.
+
+useDispatch: Permite modificar el estado desde un componente.

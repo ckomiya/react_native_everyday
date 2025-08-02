@@ -1,0 +1,36 @@
+ Ejercicio: Construye una app React Native con componentes View, Text e Image
+
+🎯 Objetivo:
+Crear una aplicación React Native que muestre una pantalla de bienvenida con:
+
+Un título de cabecera usando el componente Text.
+
+Una foto de perfil usando el componente Image.
+
+Un párrafo descriptivo dentro de un contenedor View.
+
+
+
+1. flex: 1
+Hace que el componente ocupe todo el espacio disponible de su contenedor padre.
+
+Es parte del sistema Flexbox.
+
+2. justifyContent y alignItems
+justifyContent: centra verticalmente (eje principal).
+
+alignItems: centra horizontalmente (eje secundario).
+
+Juntos, centran los hijos del contenedor en ambas direcciones.
+
+3. marginBottom: 20
+Añade espacio debajo del componente.
+
+Útil para separar visualmente elementos.
+
+4. fontSize y tamaño por defecto
+Algunos textos tienen fontSize explícito (ej. 28 o 16).
+
+Si no se define, el tamaño por defecto suele ser 14 unidades.
+
+Es recomendable definirlo para una mejor jerarquía visual.
